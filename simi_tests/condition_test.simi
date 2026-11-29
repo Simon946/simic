@@ -1,0 +1,128 @@
+//tries to test all features of conditions
+
+
+i32 TEN = 10;
+i32 MINUS_TEN = -10;
+bool TRUE = true;
+bool FALSE = false;
+
+bool error(){
+    #error "fail\n"
+    return false;
+}
+
+
+i32 test(bool b, i32 testCounter){
+    #print "testing "
+    out '0' + (testCounter & 0x0f);
+    out ' ';
+    if(b){
+        #print "pass\n"
+    }
+    else{
+        #error "fail\n"
+
+    }
+    return testCounter + 1;
+}
+
+
+
+bool test1(){
+    if(true) return TRUE;
+    else return FALSE;
+    return false;//make compiler happy
+}
+
+bool test2(){
+    if(1 == 1){
+        return true;
+
+    }
+    return false;
+}
+
+bool test3(){
+    if(TRUE || true){
+        return true;
+    }
+    return false;
+}
+
+
+bool test4(){
+    if(TRUE && true){
+        return true;
+    }
+    return false;
+}
+
+i32 test5(){
+    if(1 == 1 && TRUE){
+        out 'a';
+    }
+    else{
+        out 'b';
+    }
+    return 0;
+}
+
+
+
+
+
+
+
+bool test6(){
+    if (false || 2 == 2) return true;//problem
+    if (1==1 || TRUE) return true;
+    if (false || TRUE) return true;
+    if (TRUE || false) return true;
+    return false;
+}
+
+i32 test7(){
+
+
+    if (true && FALSE || true){//problem
+
+    
+
+        if (true && FALSE && TRUE || (2==2)){
+            return 10;
+        }
+    }
+    return 9;
+}
+
+bool test8(){
+    if(true || error()){
+        return true;
+    }
+    return true;
+}
+
+void print(){
+    if(true){
+        #print "true\n"
+    }
+    else if(false) {
+        #print "first\n"
+    }
+    else if(true){
+        #print "second\n"
+    }
+    else if(true){
+        #print "third\n"
+    }
+    #print "end\n"
+}
+
+
+
+
+
+void main(){
+    test(test8(), 1);
+    print();
+}

@@ -1,0 +1,90 @@
+//tries to test all features of loops
+
+
+i32 TEN = 10;
+i32 MINUS_TEN = -10;
+
+void checkCounter(i32 counter){
+    if(counter != TEN){
+        #error "counter not 10\n"
+    }
+    else{
+        #print "passed\n"
+    }
+}
+
+
+
+void testFor1(){
+    i32 counter = 0;
+
+    for(i32 i = 0; i < TEN; i++){
+        counter++;
+    }
+    checkCounter(counter);
+}
+
+void testFor2(){
+    i32 counter = 0;
+
+    for(i32 i = TEN + TEN -1; i >= 0; i-=2){
+        counter++;
+    }
+    checkCounter(counter);
+}
+
+
+void testBreak1(){
+    i32 counter = 0;
+
+
+    for(i32 i = 0; i < 100; i++){
+        if(i == TEN) break;
+        counter++;
+    }
+    checkCounter(counter);
+}
+
+
+void testBreak2(){
+    i32 counter = TEN-1;
+    for(i32 i = 0; i < 100; break){
+        counter++;
+    }
+    checkCounter(counter);
+}
+
+void testContinue1(){
+    i32 counter = 0;
+
+    for(i32 i = 0; i < TEN+1; i++){
+        if(i == 3){
+            continue;
+        }
+        counter++;
+    }
+    checkCounter(counter);
+}
+
+void testContinue2(){
+    i32 counter = 0;
+
+    for(i32 i = 0; i < TEN; i++){
+        counter++;
+        continue;
+        counter = 100;
+    }
+    checkCounter(counter);
+}
+
+
+
+
+void main(){
+    testFor1();
+    testFor2();
+    testBreak1();
+    testBreak2();
+    testContinue1();
+    testContinue2();
+}

@@ -1,0 +1,53 @@
+//tries to test all features of expressions
+
+
+i32 TEN = 10;
+i32 MINUS_TEN = -10;
+bool TRUE = true;
+bool FALSE = false;
+i32 A = 'a';
+i32 hex = 0x01ab02cd;
+i32 bin = 0b01010101;
+
+
+i32 fun2(i32 a, i32 b, i32 c){
+    return +1;
+}
+
+bool test1(){
+    return false;
+}
+
+
+void main(){
+    i32 a = 1 + 2;
+    i32 b = 1 + 2 + 3;
+    i32 c = (1 + 2) -4;
+    i32 d = 5 - 5 -3;
+    a++;
+    ++a;
+    a = (c + TEN) - (MINUS_TEN + (4+4));
+
+    bool e = TRUE;
+    bool f = e && false;
+    bool g = TRUE || false && true;
+    bool h = (g && g) || (TRUE && (FALSE && true));
+
+    bool i = test1();
+
+    test1();
+
+    e = test1();
+    a = fun2(d, (1+1), fun2(1, 2, 3));
+
+    a = 0xaa11bb22;
+    b = 0b1111;
+    c = 'a' + 2;
+
+
+
+    a = true ? 3 : 4;
+    b = true && false ? 2 : 1;
+    c = true ? FALSE ? 3 : 4 : 5;
+    return;
+}

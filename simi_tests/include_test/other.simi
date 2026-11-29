@@ -1,0 +1,4 @@
+#include "simi_tests/include_test/other2.simi"
+bool abc(){
+    return true;
+}

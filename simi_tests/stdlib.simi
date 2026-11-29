@@ -1,0 +1,114 @@
+
+
+i32 UPPER_BIT = 0x80000000;
+i32 INT_MIN = 0x80000000;
+i32 INT_MAX = 0x7fffffff;
+i32 NOT_UPPER_BIT = 0x7fffffff;
+
+
+void assert(bool condition){
+    if(condition == false){
+        #error "assert failed!\n"
+    }
+}
+
+
+i32 not(i32 v){
+    return -1 - v;
+}
+
+bool not(bool b){
+    return b != true;
+}
+
+i32 xor(i32 lhs, i32 rhs){
+    return (lhs & not(rhs)) | (not(lhs) & rhs);
+}
+
+i32 shl(i32 v){
+    return v + v;
+}
+
+i32 shr(i32 v){
+    i32 mask = 1;
+    i32 result = 0;
+
+    for(i32 i = 1; i < 32; i++){
+        if(shl(mask) & v != 0){
+            result = result | mask;
+        }
+        mask = shl(mask);
+    }
+    if(v & UPPER_BIT != 0){
+        result = result | UPPER_BIT;
+    }
+    return result;
+}
+
+i32 sign_extend_i8_to_i32(i32 i8v){
+    return i8v | (0-(i8v & 0x80));
+}
+
+i32 sign_extend_i16_to_i32(i32 i16v){
+    return i16v | (0-(i16v & 0x8000));
+}
+
+i32 rotate_left(i32 v){
+    return shl(v) | ((v & UPPER_BIT == 0)? 0 : 1);
+}
+
+i32 abs(i32 v){
+    return (v >= 0)? v : -v;
+}
+
+i32 max(i32 lhs, i32 rhs){
+    return (lhs > rhs)? lhs : rhs;
+}
+
+i32 min(i32 lhs, i32 rhs){
+    return (lhs < rhs)? lhs : rhs;
+}
+
+bool branchless_is_zero(i32 v){
+    return (v | -v) & UPPER_BIT != UPPER_BIT;
+}
+
+
+i32 compare(i32 lhs, i32 rhs){//returns 0 if equal, 1 if lhs > rhs, -1 if lhs < rhs
+    asm{
+        ILOAD lhs
+        DUP
+        IFLT lhs_negative // Pops lhs -> if lhs < 0, jump! Stack: [lhs]
+        ILOAD rhs
+        DUP
+        IFLT greater
+    }
+same_sign://both lhs and rhs >= 0 or both < 0, meaning isub is overflow safe
+    asm{
+        ISUB
+        DUP
+        IFEQ equal //difference is 0
+        IFLT less //jump if lhs - rhs < 0
+    }
+greater:
+    return 1;
+lhs_negative:
+    asm{
+        ILOAD rhs
+        DUP
+        IFLT same_sign
+    }
+less:
+    return -1;
+equal:
+    return 0;
+}
+
+i32 to_lower(i32 character){
+    return character | 0x20;
+}
+
+bool is_hex(i32 c){
+    c = to_lower(c);
+    return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f');
+}

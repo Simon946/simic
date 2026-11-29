@@ -1,0 +1,10 @@
+void main(){
+    i32 a;
+
+    if(3 == 3 || true && false || (4 != 5 && false)){
+        a = 2+2;
+
+    }
+
+
+}

@@ -1,0 +1,19 @@
+bool fun1();
+
+
+bool fun1();
+
+
+
+
+bool fun1(){
+
+    i32 a;
+}
+
+
+bool fun1();
+
+void main(){
+    fun1();
+}

@@ -1,0 +1,66 @@
+void test1(){
+    asm {nop}
+    asm {NOP}
+    asm {NoP}
+}
+
+void test2(){
+    asm {
+        NOP
+    }
+}
+
+void test3(){
+    i32 x = 1;
+    asm {NOP}
+    x++;
+    x--;
+}
+
+void test4(){
+    asm {
+        NOP
+        IN
+        OUT
+        nop
+        in
+        out
+    }
+}
+
+void test5(){
+    asm {
+        BIPUSH 'a'
+        out
+    a:
+        GOTO b
+    b:
+        GOTO 4
+        NOP
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        DUp
+        DUP
+        bipush 0
+        IRETURN
+
+    }
+
+
+
+}
+
+
+
+void main(){
+    asm {bipush 1}
+    i32 x = 10;
+
+
+}

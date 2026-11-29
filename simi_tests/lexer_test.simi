@@ -1,0 +1,63 @@
+//do not compile this, instead use: simic lexer_test.simi out.ijvm --reconstruct
+//it is normal to see unexpected end of file...
+
+
+hello here is some text //one line comment very much so
+more text
+
+
+
+
+void main(){
+    i32 qw = 123 + 3;
+
+    for())()(){wehlile ; ;as;d w; ;we;; ;; 1353 75 - - -= - -=- ---=--= -=w-= -=-=-=-= || \|\ &&&|?&\7|&\|&\&\&|&\7&7^&$%$$??%@##@%#%)(@$*)09)*%^)@*()*^()*(^#$)}
+
+
+    While while while0awetgw whweile 023while 234while wfid ifdi if ifwe if-_---3 43w else lelsell  lllelse else54
+
+
+    true false falsewew fals3
+    ?//?/
+
+    ?=
+    -==
+
+    ++===----ssdv ----==-=-=-=-=;;;;:;;??
+
+    [][]{}{}(()(()()))
+    &&&&&&&&&&&& & && &&& &&&&
+    |||| | || |||
+
+
+    <><><<<<>>>><<><><><><=<>+++_+<+++.=+=+>.><>>+++.>>+
+
+    <==
+    >== <= >= =========
+    .....,,,,,,,asd,,as,as,da,f,wag,w,,,,hwile,lwh,,w,if,f,,d
+
+
+    asgwev
+    /code
+    //comment
+    ///slash comment
+
+    /*mlc
+
+    */
+
+    /*single line mlc*/
+
+    return return31 23return eratwgereturnswegwre
+    do dododoododododo wefwedo dooo
+
+    continue continueww 0continue
+    read readsd rread write writex xwwrite wadvwritesdfsad
+    32 ii ii32i i32 i23 i 32 i3 2 
+    bool xobool boolsdx boooool
+    char charx xchar xcharx
+    void voidx xvoid xvoidx
+    break breakx xbreak xbreakx
+    goto gototo totogotoo gotogoto goto;
+ 
+}

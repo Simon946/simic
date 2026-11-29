@@ -1,0 +1,156 @@
+//tries to test all features of loops
+
+
+i32 TEN = 10;
+i32 MINUS_TEN = -10;
+
+void checkCounter(i32 counter){
+    if(counter != TEN){
+        #print "counter not 10\n"
+    }
+    else{
+        #print "passed\n"
+    }
+}
+
+
+void testWhile1(){
+    i32 counter = 0;
+
+    while(counter != TEN)counter++;
+    checkCounter(counter);
+}
+
+
+
+
+void testWhile2(){
+    i32 counter = 0;
+
+    while(counter != TEN){
+        
+        if(counter < TEN){
+            counter+=3;
+        }
+        if(counter > TEN){
+            counter--;
+        }
+    }
+    checkCounter(counter);
+}
+
+
+void testDoWhile3(){
+    i32 counter = 0;
+
+    do counter++; while(counter != TEN);
+    checkCounter(counter);
+}
+
+
+
+
+void testDoWhile1(){
+    i32 counter = 0;
+
+
+    do{
+        counter += TEN;
+    }while(false);
+    checkCounter(counter);
+}
+
+void testDoWhile2(){
+    i32 counter = 0;
+
+    do{
+        counter++;
+    }while(counter < TEN);
+    checkCounter(counter);
+}
+
+void testBreak1(){
+    i32 counter = 0;
+
+    while(true){
+        counter++;
+
+        if(counter == TEN){
+            break;
+        }
+    }
+    checkCounter(counter);
+}
+
+
+
+void testBreak2(){
+    i32 counter = 0;
+
+    while(counter != TEN){
+        
+        for(i32 i = 0; i < TEN; i++){
+
+            if(counter == 4){
+                break;
+            }
+            counter++;
+        }
+        counter += TEN - 4;
+    }
+    checkCounter(counter);
+}
+
+void testBreak3(){
+    i32 counter = 0;
+
+    do{
+        counter++;
+
+        if(counter == TEN) break;
+
+    }while(true);
+    checkCounter(counter);
+}
+
+
+
+void testContinue1(){
+    i32 counter = 0;
+
+    while(counter != TEN){//problem
+        counter+=3;
+
+        if(counter < TEN){
+            continue;
+        }
+        counter = TEN;
+    }
+    checkCounter(counter);
+}
+
+void testContinue2(){
+    i32 counter = 0;
+
+    do{
+        counter++;
+        if(counter != TEN)continue;
+
+        break;
+    }while(true);
+    checkCounter(counter);
+
+}
+
+void main(){
+    testWhile1();
+    testWhile2();
+    testDoWhile1();
+    testDoWhile2();
+    testDoWhile3();
+    testBreak1();
+    testBreak2();
+    testBreak3();
+    testContinue1();
+    testContinue2();
+}

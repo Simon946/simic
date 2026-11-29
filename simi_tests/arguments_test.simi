@@ -1,0 +1,21 @@
+//constants test:
+i32 A = 123;
+i32 B = 1;
+i32 C = -1;
+i32 D = 0b111111110000;
+i32 E = 0XFFFEE;
+i32 F = 0xff;
+i32 G = -0x1;
+
+
+void testA(i32 a, i32 b, i32 c){
+    i32 d = D;
+    i32 e = E;
+    i32 f = F;
+}
+
+
+void main(){
+    testA(1, 2, 3);
+    return;
+}

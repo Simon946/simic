@@ -1,0 +1,57 @@
+//tries to test all features of user defined gotos
+
+i32 TEN = 10;
+i32 MINUS_TEN = -10;
+
+void checkCounter(i32 counter){
+    if(counter != TEN){
+        #error "counter not 10\n"
+    }
+    else{
+        #print "passed\n"
+    }
+}
+
+
+
+
+void testGoto1(){
+    i32 counter = 0;
+
+    a:
+    goto b;
+    counter = MINUS_TEN;
+
+    b:
+
+    c:
+
+    
+    counter = TEN;
+
+    checkCounter(counter);
+}
+
+void testGoto2(){
+    i32 counter = 0;
+
+    a:
+    counter = TEN;
+    goto c;
+    counter = MINUS_TEN;
+
+    b:
+    goto a;
+    counter = MINUS_TEN;
+    c:
+
+
+    checkCounter(counter);
+}
+
+
+
+void main(){
+    testGoto1();
+    testGoto2();
+}

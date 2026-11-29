@@ -1,0 +1,154 @@
+//tries to test all features of conditions
+
+
+i32 TEN = 10;
+i32 MINUS_TEN = -10;
+bool TRUE = true;
+bool FALSE = false;
+
+i32 INT_MIN = 0x80000000;
+i32 INT_MAX = 0x7fffffff;
+
+bool not(bool b){
+    return b != true;
+}
+
+i32 test(bool b, i32 testCounter){
+    #print "testing "
+    out '0' + (testCounter & 0x0f);
+    out ' ';
+    if(b){
+        #print "pass\n"
+    }
+    else{
+        #error "fail\n"
+
+    }
+    return testCounter + 1;
+}
+
+void testSmaller(){
+    #print "test smaller\n"
+    i32 testCounter = 1;
+    testCounter = test(1 < 10, testCounter);
+    testCounter = test(0 < 1, testCounter);
+    testCounter = test(-1 < 0, testCounter);
+    testCounter = test(INT_MIN < 0, testCounter);
+    testCounter = test(INT_MIN < INT_MAX, testCounter);
+    testCounter = test(0 < INT_MAX, testCounter);
+    testCounter = test(-1 < INT_MAX, testCounter);
+    testCounter = test(INT_MIN < -1, testCounter);
+}
+
+void testEqual(){
+    #print "test equal\n"
+    i32 testCounter = 1;
+    testCounter = test(0 == 0, testCounter);
+    testCounter = test(1 == 1, testCounter);
+    testCounter = test(-1 == -1, testCounter);
+    testCounter = test(INT_MIN == INT_MIN, testCounter);
+    testCounter = test(INT_MAX == INT_MAX, testCounter);
+    testCounter = test(not(1 == 10), testCounter);
+    testCounter = test(not(0 == 1), testCounter);
+    testCounter = test(not(-1 == 0), testCounter);
+    testCounter = test(not(INT_MIN == 0), testCounter);
+    testCounter = test(not(INT_MIN == INT_MAX), testCounter);
+    testCounter = test(not(0 == INT_MAX), testCounter);
+    testCounter = test(not(-1 == INT_MAX), testCounter);
+    testCounter = test(not(INT_MIN == -1), testCounter);
+}
+
+void testNotEqual(){
+    #print "test not equal\n"
+    i32 testCounter = 1;
+    testCounter = test(1 != 10, testCounter);
+    testCounter = test(0 != 1, testCounter);
+    testCounter = test(-1 != 0, testCounter);
+    testCounter = test(INT_MIN != 0, testCounter);
+    testCounter = test(INT_MIN != INT_MAX, testCounter);
+    testCounter = test(0 != INT_MAX, testCounter);
+    testCounter = test(-1 != INT_MAX, testCounter);
+    testCounter = test(INT_MIN != -1, testCounter);
+    testCounter = test(not(0 != 0), testCounter);
+    testCounter = test(not(1 != 1), testCounter);
+    testCounter = test(not(-1 != -1), testCounter);
+    testCounter = test(not(INT_MIN != INT_MIN), testCounter);
+    testCounter = test(not(INT_MAX != INT_MAX), testCounter);
+}
+
+void testBigger(){
+    #print "test bigger\n"
+    i32 testCounter = 1;
+    testCounter = test(10 > 1, testCounter);
+    testCounter = test(1 > 0, testCounter);
+    testCounter = test(0 > -1, testCounter);
+    testCounter = test(0 > INT_MIN, testCounter);
+    testCounter = test(INT_MAX > INT_MIN, testCounter);
+    testCounter = test(INT_MAX > 0, testCounter);
+    testCounter = test(INT_MAX > -1, testCounter);
+    testCounter = test(-1 > INT_MIN, testCounter);
+    testCounter = test(not(1 > 10), testCounter);
+    testCounter = test(not(0 > 1), testCounter);
+    testCounter = test(not(-1 > 0), testCounter);
+    testCounter = test(not(INT_MIN > 0), testCounter);
+    testCounter = test(not(INT_MIN > INT_MAX), testCounter);
+    testCounter = test(not(0 > 0), testCounter);
+    testCounter = test(not(INT_MIN > INT_MIN), testCounter);
+    testCounter = test(not(INT_MAX > INT_MAX), testCounter);
+}
+
+void testBiggerEqual(){
+    #print "test bigger equal\n"
+    i32 testCounter = 1;
+    testCounter = test(10 >= 1, testCounter);
+    testCounter = test(1 >= 0, testCounter);
+    testCounter = test(0 >= -1, testCounter);
+    testCounter = test(0 >= INT_MIN, testCounter);
+    testCounter = test(INT_MAX >= INT_MIN, testCounter);
+    testCounter = test(INT_MAX >= 0, testCounter);
+    testCounter = test(INT_MAX >= -1, testCounter);
+    testCounter = test(-1 >= INT_MIN, testCounter);
+    testCounter = test(0 >= 0, testCounter);
+    testCounter = test(1 >= 1, testCounter);
+    testCounter = test(-1 >= -1, testCounter);
+    testCounter = test(INT_MIN >= INT_MIN, testCounter);
+    testCounter = test(INT_MAX >= INT_MAX, testCounter);
+    testCounter = test(not(1 >= 10), testCounter);
+    testCounter = test(not(0 >= 1), testCounter);
+    testCounter = test(not(-1 >= 0), testCounter);
+    testCounter = test(not(INT_MIN >= 0), testCounter);
+    testCounter = test(not(INT_MIN >= INT_MAX), testCounter);
+}
+
+void testSmallerEqual(){
+    #print "test smaller equal\n"
+    i32 testCounter = 1;
+    testCounter = test(1 <= 10, testCounter);
+    testCounter = test(0 <= 1, testCounter);
+    testCounter = test(-1 <= 0, testCounter);
+    testCounter = test(INT_MIN <= 0, testCounter);
+    testCounter = test(INT_MIN <= INT_MAX, testCounter);
+    testCounter = test(0 <= INT_MAX, testCounter);
+    testCounter = test(-1 <= INT_MAX, testCounter);
+    testCounter = test(INT_MIN <= -1, testCounter);
+    testCounter = test(0 <= 0, testCounter);
+    testCounter = test(1 <= 1, testCounter);
+    testCounter = test(-1 <= -1, testCounter);
+    testCounter = test(INT_MIN <= INT_MIN, testCounter);
+    testCounter = test(INT_MAX <= INT_MAX, testCounter);
+    testCounter = test(not(10 <= 1), testCounter);
+    testCounter = test(not(1 <= 0), testCounter);
+    testCounter = test(not(0 <= -1), testCounter);
+    testCounter = test(not(0 <= INT_MIN), testCounter);
+    testCounter = test(not(INT_MAX <= INT_MIN), testCounter);
+}
+
+void main(){
+    testSmaller();
+    testBigger();
+    testBiggerEqual();
+    testSmallerEqual();
+    testEqual();
+    testNotEqual();
+
+}
